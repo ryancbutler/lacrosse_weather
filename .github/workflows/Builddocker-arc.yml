@@ -1,12 +1,13 @@
 name: Build Docker Runner Container
 
 on:
+  # Manual only. This job runs on the self-hosted ARC runner, so it must never
+  # be reachable from fork pull requests. PR builds run on GitHub-hosted
+  # runners in Builddocker.yml.
   workflow_dispatch:
 
-  # Run tests for any PRs.
-  pull_request:
-    paths:
-      - "grabber/Dockerfile"
+permissions:
+  contents: read
 
 env:
   IMAGE_NAME: grabber
